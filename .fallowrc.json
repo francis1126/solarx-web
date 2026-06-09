@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "ignorePatterns": ["**/generated/**", "**/prisma/**"],
+  "duplicates": {
+    "minOccurrences": 3,
+    "ignore": [
+      "**/legacy/**",
+      "**/__generated__/**",
+      "**/generated/**",
+      "**/prisma/**",
+      "**/node_modules/**"
+    ],
+    "mode": "semantic"
+  },
+  "rules": {
+    "unused-dependencies": "warn"
+  }
+}

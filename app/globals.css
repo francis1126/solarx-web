@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root,
+.dark {
+  /* ── Terra Design Tokens ──────────────────── */
+  --bg-base: #0B110D;
+  /* Page / root background       */
+  --bg-surface: #161F18;
+  /* Cards, panels, sidebars      */
+  --text-primary: #E8F0EA;
+  /* Body / heading text          */
+  --text-muted: #8A998F;
+  /* Sub-labels, secondary info   */
+  --accent-primary: #00E676;
+  /* CTAs, live telemetry, links  */
+  --border-default: #26332A;
+  /* Dividers, card outlines      */
+  --state-error: #FF3B30;
+  /* Emergency Stow / error       */
+  --state-success: #34C759;
+  /* Normal / healthy status      */
+  --state-warning: #FF9F0A;
+  /* Alert / degraded status      */
+
+  /* ── shadcn/ui semantic tokens → Terra tokens ─ */
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--bg-base);
+  /* Dark text on bright green buttons */
+
+  --secondary: var(--border-default);
+  --secondary-foreground: var(--text-primary);
+
+  --muted: var(--border-default);
+  --muted-foreground: var(--text-muted);
+
+  --accent: var(--border-default);
+  --accent-foreground: var(--accent-primary);
+
+  --destructive: var(--state-error);
+  --destructive-foreground: #FFFFFF;
+  /* Added: Required for Alert Dialogs */
+
+  --warning: var(--state-warning);
+  /* Added: Custom warning state */
+  --warning-foreground: var(--bg-base);
+
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--accent-primary);
+
+  /* Telemetry Chart Colors */
+  --chart-1: var(--accent-primary);
+  --chart-2: var(--state-success);
+  --chart-3: var(--state-warning);
+  --chart-4: var(--state-error);
+  --chart-5: var(--text-muted);
+
+  --radius: 0.625rem;
+
+  /* Sidebar Tokens */
+  --sidebar: var(--bg-surface);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--accent-primary);
+  --sidebar-primary-foreground: var(--bg-base);
+  --sidebar-accent: var(--border-default);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border-default);
+  --sidebar-ring: var(--accent-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Terra-specific utility mappings */
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-accent-primary: var(--accent-primary);
+  --color-state-error: var(--state-error);
+  --color-state-success: var(--state-success);
+  --color-state-warning: var(--state-warning);
+  --color-border-default: var(--border-default);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+  }
+}
